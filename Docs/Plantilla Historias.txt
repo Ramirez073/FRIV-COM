@@ -1,0 +1,8 @@
+1. Historia de usuario (Problema a resolver):
+	• Como [rol/usuario], quiero [acción/necesidad], para [beneficio/objetivo].
+2. Criterios de Aceptación:
+	• Lista verificable (p. ej., formato Dado / Cuando / Entonces o viñetas claras de validación funcional y visual).
+3. Prototipo o Diseño UX:
+	• Enlace directo al frame/flujo específico (Figma, Adobe XD, etc.) + captura de pantalla incrustada como respaldo visual.
+4. Descripción de Componentes de solución:
+	• Detalle técnico y de interfaz: vistas/rutas involucradas, componentes reutilizables o nuevos (formularios, tablas, modales), estados (carga, vacío, error) y endpoints o lógica que lo soportan.
