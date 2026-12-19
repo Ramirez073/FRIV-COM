@@ -1,6 +1,12 @@
-import "./App.css";
-import "boostrap/dist/css/bootstrap.min.css";
+import Login from "./login";
+import 'bootstrap/dist/css/bootstrap.min.css';
 
-function App() {}
+function App() {
+  return (
+    <div>
+      <Login />
+    </div>
+  );
+}
 
 export default App;
