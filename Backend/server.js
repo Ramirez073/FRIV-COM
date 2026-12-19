@@ -1,11 +1,13 @@
 const express = require(`express`);
 const app = express();
-const port = 3000;
+const PORT = 3000;
+
+const db = require(`./db`);
 
 app.use(express.json());
 
-app.listen(port, () => {
-  console.log(`Escuchando en http://localhost:${port}`);
+app.listen(PORT, () => {
+  console.log(`Escuchando en http://localhost:${PORT}`);
 });
 
 app.get("/", (req, res) => {
