@@ -1,11 +1,13 @@
 import Login from "./login";
-import 'bootstrap/dist/css/bootstrap.min.css';
+import "bootstrap/dist/css/bootstrap.min.css";
+
+import { Routes, Route } from "react-router";
 
 function App() {
   return (
-    <div>
-      <Login />
-    </div>
+    <Routes>
+      <Route path="login" element={<Login />} />
+    </Routes>
   );
 }
 
