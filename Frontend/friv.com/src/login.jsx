@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "./firebase";
-import { Link } from "react-router-dom"; 
-
+import { Link } from "react-router";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -14,7 +13,11 @@ function Login() {
     setError("");
 
     try {
-      const credencial = await signInWithEmailAndPassword(auth, email, password);
+      const credencial = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password,
+      );
       console.log("¡Sesión iniciada! UID:", credencial.user.uid);
       alert("¡Bienvenido al Salón de Juegos!");
     } catch (err) {
@@ -65,11 +68,13 @@ function Login() {
                 Ingresar
               </button>
 
-              <Link to = "/registro" className = "btn btn-outline-secondary w-100 mt-2">
+              <Link
+                to="/registro"
+                className="btn btn-outline-secondary w-100 mt-2"
+              >
                 Crear Cuenta
               </Link>
             </form>
-
           </div>
         </div>
       </div>

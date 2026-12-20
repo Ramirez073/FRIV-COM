@@ -4,6 +4,7 @@ import "./App.css";
 
 import { Routes, Route } from "react-router";
 import Login from "./login";
+import Registro from "./registro";
 import MainLayout from "./components/layout/MainLayout";
 
 function App() {
@@ -13,7 +14,9 @@ function App() {
       <Route element={<MainLayout nombre="Rosa" />}>
         <Route index />
       </Route>
+      /*Rutas que no tienen el navbar visible*/
       <Route path="login" element={<Login />} />
+      <Route path="registro" element={<Registro />} />
     </Routes>
   );
 }
