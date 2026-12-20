@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "./firebase";
+import { Link } from "react-router-dom"; 
+
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -62,6 +64,10 @@ function Login() {
               <button type="submit" className="btn btn-primary w-100">
                 Ingresar
               </button>
+
+              <Link to = "/registro" className = "btn btn-outline-secondary w-100 mt-2">
+                Crear Cuenta
+              </Link>
             </form>
 
           </div>
