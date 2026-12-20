@@ -1,3 +1,22 @@
-body {
-  background-color: red;
+.navbar.navbar-expand-lg.bg-primary {
+  height: 5rem;
+}
+
+.navbar-nav {
+  margin-left: 5rem;
+}
+
+.navbar.navbar-expand-lg.bg-primary a {
+  font-size: 1.5rem;
+}
+
+.navbar.navbar-expand-lg.bg-primary .navbar-brand {
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.dropdown.perfil {
+  gap: 20px;
+  margin-right: 40px;
+  color: white;
 }
