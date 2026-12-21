@@ -1,0 +1,18 @@
+{
+  "es": {
+    "tituloLogin": "Salón de Juegos",
+    "correo": "Correo electrónico",
+    "contrasena": "Contraseña",
+    "btnIngresar": "Ingresar",
+    "btnCrearCuenta": "Crear cuenta",
+    "errorLogin": "Correo o contraseña incorrectos."
+  },
+  "en": {
+    "tituloLogin": "Game Room",
+    "correo": "Email address",
+    "contrasena": "Password",
+    "btnIngresar": "Sign In",
+    "btnCrearCuenta": "Create account",
+    "errorLogin": "Incorrect email or password."
+  }
+}

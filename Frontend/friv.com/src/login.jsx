@@ -1,35 +1,41 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
+import { Link } from "react-router"; 
 import { auth } from "./firebase";
-import { Link, useNavigate } from "react-router";
+import idiomas from "./idiomas.json";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [idioma, setIdioma] = useState("es");
 
-  const navigate = useNavigate();
+  const texto = idiomas[idioma];
+
+  const cambiarIdioma = () => {
+    if (idioma === "es") {
+      setIdioma("en");
+    } else {
+      setIdioma("es");
+    }
+  };
+
+  let textoBotonIdioma = "English";
+  if (idioma === "en") {
+    textoBotonIdioma = "Español";
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
     try {
-      const credencial = await signInWithEmailAndPassword(
-        auth,
-        email,
-        password,
-      );
-      console.log(
-        "¡Sesión iniciada! UID:",
-        credencial.user.uid,
-        "Auth: ",
-        credencial.user.auth,
-      );
-      navigate("/");
+      const credencial = await signInWithEmailAndPassword(auth, email, password);
+      console.log("Sesión iniciada! UID:", credencial.user.uid);
+      alert(texto.bienvenida);
     } catch (err) {
-      console.error("Error:", err.code);
-      setError("Correo o contraseña incorrectos.");
+      console.error("Error de Firebase:", err.code);
+      setError(texto.errorLogin);
     }
   };
 
@@ -37,18 +43,26 @@ function Login() {
     <div className="container mt-5">
       <div className="row justify-content-center">
         <div className="col-md-5">
-          <div className="card p-4 shadow">
-            <h3 className="text-center mb-4">Salón de Juegos</h3>
+          <div className="text-end mb-2">
+            <button
+              type="button"
+              className="btn btn-sm btn-outline-secondary"
+              onClick={cambiarIdioma}
+            >
+              {textoBotonIdioma}
+            </button>
+          </div>
 
-            {/* 1. Conectamos el envío del formulario */}
+          <div className="card p-4 shadow">
+            <h3 className="text-center mb-4">{texto.tituloLogin}</h3>
+
             <form onSubmit={handleSubmit}>
               <div className="mb-3">
-                <label className="form-label">Correo electrónico</label>
-                {/* 2. Conectamos el input de correo */}
+                <label className="form-label">{texto.correo}</label>
                 <input
                   type="email"
                   className="form-control"
-                  placeholder="ejemplo@correo.com"
+                  placeholder={texto.placeholderCorreo}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -56,30 +70,25 @@ function Login() {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Contraseña</label>
-                {/* 3. Conectamos el input de contraseña */}
+                <label className="form-label">{texto.contrasena}</label>
                 <input
                   type="password"
                   className="form-control"
-                  placeholder="Tu contraseña"
+                  placeholder={texto.placeholderContrasena}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
                 />
               </div>
 
-              {/* 4. Mostramos mensaje de error si falla */}
               {error && <div className="alert alert-danger py-2">{error}</div>}
 
               <button type="submit" className="btn btn-primary w-100">
-                Ingresar
+                {texto.btnIngresar}
               </button>
 
-              <Link
-                to="/registro"
-                className="btn btn-outline-secondary w-100 mt-2"
-              >
-                Crear Cuenta
+              <Link to="/registro" className="btn btn-outline-secondary w-100 mt-2">
+                {texto.btnCrearCuenta}
               </Link>
             </form>
           </div>
