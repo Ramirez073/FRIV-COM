@@ -6,13 +6,15 @@ import { Routes, Route } from "react-router";
 import Login from "./login";
 import Registro from "./registro";
 import MainLayout from "./components/layout/MainLayout";
+import ProfileModal from "./components/layout/ProfileModal";
 
 function App() {
   return (
     <Routes>
-      /*Rutas que si tienen el navbar visible*/
+      {/*Rutas que si tienen el navbar visible*/}
       <Route element={<MainLayout />}>
         <Route index />
+        <Route path="friends" element={<ProfileModal />} />
       </Route>
       {/*Rutas que no tienen el navbar visible*/}
       <Route path="login" element={<Login />} />
