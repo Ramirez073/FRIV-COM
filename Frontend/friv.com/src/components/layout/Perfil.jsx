@@ -1,4 +1,5 @@
 import { useAuth } from "../../context/AuthProvider";
+import ProfileModal from "./ProfileModal";
 
 function Perfil() {
   const { usuario } = useAuth();
@@ -6,40 +7,24 @@ function Perfil() {
   const foto = usuario.photoURL;
 
   return (
-    <div className="dropdown perfil">
-      <a
-        href="#"
-        className="d-flex align-items-center gap-2 text-decoration-none"
-        data-bs-toggle="dropdown"
-        aria-expanded="false"
-      >
-        {foto ? (
-          <Foto foto={foto} nombre={nombre} />
-        ) : (
-          <NoFoto nombre={nombre} />
-        )}
-      </a>
-      <ul className="dropdown-menu dropdown-menu-end">
-        <li>
-          <a className="dropdown-item" href="#">
-            Mi perfil
-          </a>
-        </li>
-        <li>
-          <a className="dropdown-item" href="#">
-            Configuración
-          </a>
-        </li>
-        <li>
-          <hr className="dropdown-divider" />
-        </li>
-        <li>
-          <a className="dropdown-item" href="#">
-            Cerrar sesión
-          </a>
-        </li>
-      </ul>
-    </div>
+    <>
+      <div className="perfil">
+        <button
+          type="button"
+          className="btn btn-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#staticBackdrop"
+        >
+          {foto ? (
+            <Foto foto={foto} nombre={nombre} />
+          ) : (
+            <NoFoto nombre={nombre} />
+          )}
+        </button>
+      </div>
+      <ProfileModal />
+      {/*<ProfileModal />*/}
+    </>
   );
 }
 
