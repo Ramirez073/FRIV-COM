@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore"; // para guardar perfiles en firestore
-import { Link } from "react-router"; // igual que en App.jsx
+import { doc, setDoc } from "firebase/firestore";
+import { Link } from "react-router";
 import { auth, db } from "./firebase";
 
 function Registro() {

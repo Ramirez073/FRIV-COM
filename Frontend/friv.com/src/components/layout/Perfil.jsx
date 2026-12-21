@@ -1,4 +1,10 @@
-function Perfil({ nombre, foto }) {
+import { useAuth } from "../../context/AuthProvider";
+
+function Perfil() {
+  const { usuario } = useAuth();
+  const nombre = usuario.displayName;
+  const foto = usuario.photoURL;
+
   return (
     <div className="dropdown perfil">
       <a

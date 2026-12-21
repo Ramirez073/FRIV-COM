@@ -1,8 +1,7 @@
-import Perfil from "./Perfil";
 import { useLocation } from "react-router";
+import Perfil from "./Perfil";
 
-export default function NavBar(props) {
-  const { foto, nombre } = props;
+export default function NavBar() {
   const { pathname } = useLocation();
   console.log("Path actual: ", pathname);
 
@@ -39,7 +38,7 @@ export default function NavBar(props) {
           </ul>
         </div>
       </div>
-      <Perfil foto={foto} nombre={nombre} />
+      <Perfil />
     </nav>
   );
 }

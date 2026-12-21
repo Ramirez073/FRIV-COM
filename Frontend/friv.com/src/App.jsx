@@ -11,10 +11,10 @@ function App() {
   return (
     <Routes>
       /*Rutas que si tienen el navbar visible*/
-      <Route element={<MainLayout nombre="Rosa" />}>
+      <Route element={<MainLayout />}>
         <Route index />
       </Route>
-      /*Rutas que no tienen el navbar visible*/
+      {/*Rutas que no tienen el navbar visible*/}
       <Route path="login" element={<Login />} />
       <Route path="registro" element={<Registro />} />
     </Routes>

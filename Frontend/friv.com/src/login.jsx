@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "./firebase";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -18,8 +20,13 @@ function Login() {
         email,
         password,
       );
-      console.log("¡Sesión iniciada! UID:", credencial.user.uid);
-      alert("¡Bienvenido al Salón de Juegos!");
+      console.log(
+        "¡Sesión iniciada! UID:",
+        credencial.user.uid,
+        "Auth: ",
+        credencial.user.auth,
+      );
+      navigate("/");
     } catch (err) {
       console.error("Error:", err.code);
       setError("Correo o contraseña incorrectos.");

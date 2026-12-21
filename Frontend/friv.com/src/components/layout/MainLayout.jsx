@@ -1,11 +1,10 @@
 import { Outlet } from "react-router";
 import NavBar from "./Navbar";
 
-export default function MainLayout(props) {
-  const { nombre } = props;
+export default function MainLayout() {
   return (
     <>
-      <NavBar nombre={nombre} />
+      <NavBar />
       <Outlet />
     </>
   );
