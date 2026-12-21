@@ -10,6 +10,7 @@ import {
 } from "firebase/auth";
 import { useNavigate } from "react-router";
 import { useAuth } from "../../context/AuthProvider";
+import idiomas from "../../idiomas.json";
 
 const estilos = `
 .perfil .modal-dialog { max-width: 380px; }
@@ -49,13 +50,6 @@ const estilos = `
 .perfil .btn:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
 `;
 
-const TITULOS = {
-  perfil: "Tu perfil",
-  nombre: "Cambiar nombre",
-  correo: "Cambiar correo",
-  password: "Cambiar contraseña",
-};
-
 const ERRORES = {
   "auth/invalid-credential": "La contraseña actual no es correcta.",
   "auth/wrong-password": "La contraseña actual no es correcta.",
@@ -73,13 +67,24 @@ export default function ProfileModal() {
   const auth = getAuth();
   const modalRef = useRef(null);
 
+  // 1. Escucha el idioma actual y reacciona a la campana del NavBar
+  const [idioma, setIdioma] = useState(localStorage.getItem("idioma") || "es");
+  const texto = idiomas[idioma].perfil;
+
+  useEffect(() => {
+    const actualizarIdioma = () => {
+      setIdioma(localStorage.getItem("idioma") || "es");
+    };
+    window.addEventListener("cambioIdioma", actualizarIdioma);
+    return () => window.removeEventListener("cambioIdioma", actualizarIdioma);
+  }, []);
+
   const [vista, setVista] = useState("perfil");
   const [datos, setDatos] = useState(VACIO);
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState("");
   const [aviso, setAviso] = useState("");
 
-  // Solo las cuentas con correo y contraseña pueden cambiarlos aquí
   const usaPassword = auth.currentUser?.providerData.some(
     (p) => p.providerId === "password",
   );
@@ -91,7 +96,6 @@ export default function ProfileModal() {
     setVista(nuevaVista);
   };
 
-  // Al cerrar el modal (X, Esc o clic afuera) se borra todo lo escrito
   useEffect(() => {
     const modal = modalRef.current;
     const limpiar = () => {
@@ -110,20 +114,19 @@ export default function ProfileModal() {
       EmailAuthProvider.credential(auth.currentUser.email, datos.actual),
     );
 
-  // TODO: pasar esto para el backend
   const handleGuardar = async (e) => {
     e.preventDefault();
     if (!auth.currentUser) return;
     setError("");
 
     if (vista === "password" && datos.nueva !== datos.confirmar) {
-      setError("Las contraseñas nuevas no coinciden.");
+      setError(texto.errorCoinciden);
       return;
     }
 
     setGuardando(true);
     try {
-      let mensaje = "Nombre actualizado.";
+      let mensaje = texto.avisoNombre;
       if (vista === "nombre") {
         await updateProfile(auth.currentUser, { displayName: datos.nombre });
       } else if (vista === "correo") {
@@ -133,14 +136,14 @@ export default function ProfileModal() {
       } else {
         await reautenticar();
         await updatePassword(auth.currentUser, datos.nueva);
-        mensaje = "Contraseña actualizada.";
+        mensaje = texto.avisoPassword;
       }
       setDatos(VACIO);
       setVista("perfil");
       setAviso(mensaje);
     } catch (err) {
       console.error("Error al actualizar:", err);
-      setError(ERRORES[err.code] || "No se pudo guardar. Intenta de nuevo.");
+      setError(ERRORES[err.code] || texto.errorGenerico);
     } finally {
       setGuardando(false);
     }
@@ -191,7 +194,7 @@ export default function ProfileModal() {
         <div className="modal-content bg-white text-dark" data-bs-theme="light">
           <div className="perfil-banner">
             <h1 className="modal-title fs-5" id="staticBackdropLabel">
-              {TITULOS[vista]}
+              {texto.titulos[vista]}
             </h1>
             <button
               type="button"
@@ -210,7 +213,7 @@ export default function ProfileModal() {
               <>
                 <div className="text-center mt-3 mb-4">
                   <h2 className="h5 fw-bold mb-1">
-                    {usuario?.displayName || "Usuario sin nombre"}
+                    {usuario?.displayName || texto.sinNombre}
                   </h2>
                   <p className="text-muted small mb-0 text-break">
                     {usuario?.email}
@@ -227,7 +230,7 @@ export default function ProfileModal() {
                     className="btn perfil-suave"
                     onClick={() => abrir("nombre")}
                   >
-                    Cambiar nombre
+                    {texto.btnNombre}
                   </button>
                   {usaPassword && (
                     <>
@@ -236,14 +239,14 @@ export default function ProfileModal() {
                         className="btn perfil-suave"
                         onClick={() => abrir("correo")}
                       >
-                        Cambiar correo
+                        {texto.btnCorreo}
                       </button>
                       <button
                         type="button"
                         className="btn perfil-suave"
                         onClick={() => abrir("password")}
                       >
-                        Cambiar contraseña
+                        {texto.btnPassword}
                       </button>
                     </>
                   )}
@@ -252,27 +255,27 @@ export default function ProfileModal() {
                     className="btn perfil-salir"
                     onClick={handleCerrarSesion}
                   >
-                    Cerrar sesión
+                    {texto.btnSalir}
                   </button>
                 </div>
               </>
             ) : (
               <form onSubmit={handleGuardar} className="mt-3">
-                {vista === "nombre" && campo("nombre", "Nombre", "text")}
-                {vista === "correo" && campo("correo", "Correo nuevo", "email")}
+                {vista === "nombre" && campo("nombre", texto.labelNombre, "text")}
+                {vista === "correo" && campo("correo", texto.labelCorreoNuevo, "email")}
                 {vista !== "nombre" &&
-                  campo("actual", "Contraseña actual", "password", {
+                  campo("actual", texto.labelActual, "password", {
                     autoComplete: "current-password",
                   })}
                 {vista === "password" && (
                   <>
-                    {campo("nueva", "Contraseña nueva", "password", {
+                    {campo("nueva", texto.labelNueva, "password", {
                       minLength: 6,
                       autoComplete: "new-password",
                     })}
                     {campo(
                       "confirmar",
-                      "Repite la contraseña nueva",
+                      texto.labelConfirmar,
                       "password",
                       {
                         autoComplete: "new-password",
@@ -292,14 +295,14 @@ export default function ProfileModal() {
                     onClick={() => abrir("perfil")}
                     disabled={guardando}
                   >
-                    Cancelar
+                    {texto.btnCancelar}
                   </button>
                   <button
                     type="submit"
                     className="btn perfil-primario flex-fill"
                     disabled={guardando}
                   >
-                    {guardando ? "Guardando..." : "Guardar cambios"}
+                    {guardando ? texto.btnGuardando : texto.btnGuardar}
                   </button>
                 </div>
               </form>

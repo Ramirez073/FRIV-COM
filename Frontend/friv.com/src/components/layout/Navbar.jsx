@@ -1,9 +1,23 @@
+import { useState } from "react";
 import { useLocation } from "react-router";
 import Perfil from "./Perfil";
+import idiomas from "../../idiomas.json";
 
 export default function NavBar() {
   const { pathname } = useLocation();
-  console.log("Path actual: ", pathname);
+  const [idioma, setIdioma] = useState(localStorage.getItem("idioma") || "es");
+
+  const texto = idiomas[idioma].nav;
+
+  const cambiarIdioma = () => {
+    let nuevoIdioma = "en";
+    if (idioma === "en") {
+      nuevoIdioma = "es";
+    }
+    setIdioma(nuevoIdioma);
+    localStorage.setItem("idioma", nuevoIdioma);
+    window.dispatchEvent(new Event("cambioIdioma"));
+  };
 
   return (
     <nav className="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
@@ -19,7 +33,7 @@ export default function NavBar() {
                 aria-current="page"
                 href="/"
               >
-                Home
+                {texto.home}
               </a>
             </li>
             <li className="nav-item">
@@ -27,17 +41,26 @@ export default function NavBar() {
                 className={`nav-link ${pathname === "/friends" ? "active" : ""}`}
                 href="/friends"
               >
-                Amigos
+                {texto.amigos}
               </a>
             </li>
             <li className="nav-item">
               <a className="nav-link" href="#">
-                Mis partidas
+                {texto.partidas}
               </a>
             </li>
           </ul>
         </div>
       </div>
+
+      <button
+        type="button"
+        className="btn btn-outline-light btn-sm me-3"
+        onClick={cambiarIdioma}
+      >
+        {texto.btnIdioma}
+      </button>
+
       <Perfil />
     </nav>
   );

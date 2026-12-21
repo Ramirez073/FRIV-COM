@@ -1,18 +1,90 @@
 {
   "es": {
-    "tituloLogin": "Salón de Juegos",
-    "correo": "Correo electrónico",
-    "contrasena": "Contraseña",
-    "btnIngresar": "Ingresar",
-    "btnCrearCuenta": "Crear cuenta",
-    "errorLogin": "Correo o contraseña incorrectos."
+    "nav": {
+      "home": "Home",
+      "amigos": "Amigos",
+      "partidas": "Mis partidas",
+      "btnIdioma": "English"
+    },
+    "login": {
+      "tituloLogin": "Salón de Juegos",
+      "correo": "Correo electrónico",
+      "placeholderCorreo": "ejemplo@correo.com",
+      "contrasena": "Contraseña",
+      "placeholderContrasena": "Tu contraseña",
+      "btnIngresar": "Ingresar",
+      "btnCrearCuenta": "Crear cuenta",
+      "errorLogin": "Correo o contraseña incorrectos.",
+      "bienvenida": "¡Bienvenido al Salón de Juegos!"
+    },
+    "perfil": {
+      "titulos": {
+        "perfil": "Tu perfil",
+        "nombre": "Cambiar nombre",
+        "correo": "Cambiar correo",
+        "password": "Cambiar contraseña"
+      },
+      "sinNombre": "Usuario sin nombre",
+      "btnNombre": "Cambiar nombre",
+      "btnCorreo": "Cambiar correo",
+      "btnPassword": "Cambiar contraseña",
+      "btnSalir": "Cerrar sesión",
+      "labelNombre": "Nombre",
+      "labelCorreoNuevo": "Correo nuevo",
+      "labelActual": "Contraseña actual",
+      "labelNueva": "Contraseña nueva",
+      "labelConfirmar": "Repite la contraseña nueva",
+      "btnCancelar": "Cancelar",
+      "btnGuardar": "Guardar cambios",
+      "btnGuardando": "Guardando...",
+      "avisoNombre": "Nombre actualizado.",
+      "avisoPassword": "Contraseña actualizada.",
+      "errorCoinciden": "Las contraseñas nuevas no coinciden.",
+      "errorGenerico": "No se pudo guardar. Intenta de nuevo."
+    }
   },
   "en": {
-    "tituloLogin": "Game Room",
-    "correo": "Email address",
-    "contrasena": "Password",
-    "btnIngresar": "Sign In",
-    "btnCrearCuenta": "Create account",
-    "errorLogin": "Incorrect email or password."
+    "nav": {
+      "home": "Home",
+      "amigos": "Friends",
+      "partidas": "My games",
+      "btnIdioma": "Español"
+    },
+    "login": {
+      "tituloLogin": "Game Room",
+      "correo": "Email address",
+      "placeholderCorreo": "example@email.com",
+      "contrasena": "Password",
+      "placeholderContrasena": "Your password",
+      "btnIngresar": "Sign In",
+      "btnCrearCuenta": "Create account",
+      "errorLogin": "Incorrect email or password.",
+      "bienvenida": "Welcome to the Game Room!"
+    },
+    "perfil": {
+      "titulos": {
+        "perfil": "Your profile",
+        "nombre": "Change name",
+        "correo": "Change email",
+        "password": "Change password"
+      },
+      "sinNombre": "Unnamed user",
+      "btnNombre": "Change name",
+      "btnCorreo": "Change email",
+      "btnPassword": "Change password",
+      "btnSalir": "Log out",
+      "labelNombre": "Name",
+      "labelCorreoNuevo": "New email",
+      "labelActual": "Current password",
+      "labelNueva": "New password",
+      "labelConfirmar": "Repeat new password",
+      "btnCancelar": "Cancel",
+      "btnGuardar": "Save changes",
+      "btnGuardando": "Saving...",
+      "avisoNombre": "Name updated.",
+      "avisoPassword": "Password updated.",
+      "errorCoinciden": "New passwords do not match.",
+      "errorGenerico": "Could not save. Try again."
+    }
   }
 }

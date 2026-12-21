@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { Link } from "react-router"; 
+import { Link, useNavigate } from "react-router"; 
 import { auth } from "./firebase";
 import idiomas from "./idiomas.json";
 
@@ -9,8 +9,9 @@ function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [idioma, setIdioma] = useState("es");
+  const navigate = useNavigate();
 
-  const texto = idiomas[idioma];
+  const texto = idiomas[idioma].login;
 
   const cambiarIdioma = () => {
     if (idioma === "es") {
@@ -32,7 +33,7 @@ function Login() {
     try {
       const credencial = await signInWithEmailAndPassword(auth, email, password);
       console.log("Sesión iniciada! UID:", credencial.user.uid);
-      alert(texto.bienvenida);
+      navigate("/");
     } catch (err) {
       console.error("Error de Firebase:", err.code);
       setError(texto.errorLogin);
