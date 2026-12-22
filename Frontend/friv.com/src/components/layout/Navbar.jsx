@@ -1,23 +1,14 @@
-import { useState } from "react";
+
 import { useLocation } from "react-router";
 import Perfil from "./Perfil";
 import idiomas from "../../idiomas.json";
+import BotonIdioma from "../ui/BotonIdioma";
 
 export default function NavBar() {
   const { pathname } = useLocation();
-  const [idioma, setIdioma] = useState(localStorage.getItem("idioma") || "es");
+  const idioma = localStorage.getItem("idioma") || "es";
 
   const texto = idiomas[idioma].nav;
-
-  const cambiarIdioma = () => {
-    let nuevoIdioma = "en";
-    if (idioma === "en") {
-      nuevoIdioma = "es";
-    }
-    setIdioma(nuevoIdioma);
-    localStorage.setItem("idioma", nuevoIdioma);
-    window.dispatchEvent(new Event("cambioIdioma"));
-  };
 
   return (
     <nav className="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
@@ -53,13 +44,7 @@ export default function NavBar() {
         </div>
       </div>
 
-      <button
-        type="button"
-        className="btn btn-outline-light btn-sm me-3"
-        onClick={cambiarIdioma}
-      >
-        {texto.btnIdioma}
-      </button>
+      <BotonIdioma />
 
       <Perfil />
     </nav>
