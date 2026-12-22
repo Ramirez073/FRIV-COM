@@ -91,7 +91,6 @@ export default function ProfileModal() {
     setVista(nuevaVista);
   };
 
-  // Al cerrar el modal (X, Esc o clic afuera) se borra todo lo escrito
   useEffect(() => {
     const modal = modalRef.current;
     const limpiar = () => {

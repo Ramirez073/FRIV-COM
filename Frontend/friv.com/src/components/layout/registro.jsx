@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 import { Link } from "react-router";
-import { auth, db } from "./firebase";
+import { auth, db } from "../../firebase";
 
 function Registro() {
   const [nick, setNick] = useState("");
@@ -15,13 +15,17 @@ function Registro() {
     setError("");
     try {
       // 1 crear usuario en Auth
-      const credencial = await createUserWithEmailAndPassword(auth, email, password);
+      const credencial = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password,
+      );
       const uid = credencial.user.uid;
       // 2 guardar perfil en firestore
       await setDoc(doc(db, "usuarios", uid), {
         email: email,
         nick: nick,
-        victorias: 0, // lo agrego porque los usuarios de prueba lo tienen
+        victorias: 0,
       });
       alert("¡Cuenta creada con éxito!");
     } catch (err) {
@@ -86,11 +90,13 @@ function Registro() {
                 Registrarse
               </button>
 
-              <Link to="/login" className="btn btn-outline-secondary w-100 mt-2">
+              <Link
+                to="/login"
+                className="btn btn-outline-secondary w-100 mt-2"
+              >
                 Ya tengo cuenta
               </Link>
             </form>
-
           </div>
         </div>
       </div>
