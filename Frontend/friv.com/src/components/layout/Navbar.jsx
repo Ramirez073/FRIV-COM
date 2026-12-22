@@ -1,14 +1,13 @@
-
-import { useLocation } from "react-router";
+import { useLocation, Link } from "react-router";
 import Perfil from "./Perfil";
-import idiomas from "../../idiomas.json";
 import BotonIdioma from "../ui/BotonIdioma";
+import { useLenguage } from "../../context/LenguageProvider";
 
 export default function NavBar() {
   const { pathname } = useLocation();
-  const idioma = localStorage.getItem("idioma") || "es";
 
-  const texto = idiomas[idioma].nav;
+  const { t } = useLenguage();
+  const texto = t.nav;
 
   return (
     <nav className="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
@@ -20,7 +19,7 @@ export default function NavBar() {
           <ul className="navbar-nav gap-lg-5">
             <li className="nav-item">
               <a
-                className={`nav-link ${pathname === "/" ? "active" : ""}`}
+                className={`nav-link text-white ${pathname === "/" ? "active" : ""}`}
                 aria-current="page"
                 href="/"
               >
@@ -29,7 +28,7 @@ export default function NavBar() {
             </li>
             <li className="nav-item">
               <a
-                className={`nav-link ${pathname === "/friends" ? "active" : ""}`}
+                className={`nav-link  ${pathname === "/friends" ? "active" : ""}`}
                 href="/friends"
               >
                 {texto.amigos}

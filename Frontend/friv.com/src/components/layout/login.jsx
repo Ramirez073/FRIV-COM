@@ -2,29 +2,19 @@ import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { Link, useNavigate } from "react-router";
 import { auth } from "../../firebase";
-import idiomas from "../../idiomas.json";
+
+import { useLenguage } from "../../context/LenguageProvider";
+import BotonIdioma from "../ui/BotonIdioma";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [idioma, setIdioma] = useState("es");
   const navigate = useNavigate();
 
-  const texto = idiomas[idioma].login;
-
-  const cambiarIdioma = () => {
-    if (idioma === "es") {
-      setIdioma("en");
-    } else {
-      setIdioma("es");
-    }
-  };
-
-  let textoBotonIdioma = "English";
-  if (idioma === "en") {
-    textoBotonIdioma = "Español";
-  }
+  const { t } = useLenguage();
+  const texto = t.login;
+  console.log("Texto: ", texto);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -49,13 +39,7 @@ function Login() {
       <div className="row justify-content-center">
         <div className="col-md-5">
           <div className="text-end mb-2">
-            <button
-              type="button"
-              className="btn btn-sm btn-outline-secondary"
-              onClick={cambiarIdioma}
-            >
-              {textoBotonIdioma}
-            </button>
+            <BotonIdioma />
           </div>
 
           <div className="card p-4 shadow">
