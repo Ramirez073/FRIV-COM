@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { Link, useNavigate } from "react-router"; 
-import { auth } from "./firebase";
-import idiomas from "./idiomas.json";
+import { Link } from "react-router";
+import { auth } from "../../firebase";
+import idiomas from "../../idiomas.json";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -31,7 +31,11 @@ function Login() {
     setError("");
 
     try {
-      const credencial = await signInWithEmailAndPassword(auth, email, password);
+      const credencial = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password,
+      );
       console.log("Sesión iniciada! UID:", credencial.user.uid);
       navigate("/");
     } catch (err) {
@@ -88,7 +92,10 @@ function Login() {
                 {texto.btnIngresar}
               </button>
 
-              <Link to="/registro" className="btn btn-outline-secondary w-100 mt-2">
+              <Link
+                to="/registro"
+                className="btn btn-outline-secondary w-100 mt-2"
+              >
                 {texto.btnCrearCuenta}
               </Link>
             </form>

@@ -3,8 +3,8 @@ import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "./App.css";
 
 import { Routes, Route } from "react-router";
-import Login from "./login";
-import Registro from "./registro";
+import Login from "./components/layout/login";
+import Registro from "./components/layout/registro";
 import MainLayout from "./components/layout/MainLayout";
 import ProfileModal from "./components/layout/ProfileModal";
 
