@@ -6,6 +6,8 @@ function Perfil() {
   const nombre = usuario.displayName;
   const foto = usuario.photoURL;
 
+  //Agregar un useState para cuando cambia el nombre
+
   return (
     <>
       <div className="perfil">

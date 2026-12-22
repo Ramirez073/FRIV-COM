@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { auth } from "../../firebase";
 import idiomas from "../../idiomas.json";
 
