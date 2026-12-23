@@ -1,11 +1,14 @@
 import { Outlet } from "react-router";
 import NavBar from "./Navbar";
+import Container from "../ui/Container";
 
 export default function MainLayout() {
   return (
     <>
       <NavBar />
-      <Outlet />
+      <Container>
+        <Outlet />
+      </Container>
     </>
   );
 }
