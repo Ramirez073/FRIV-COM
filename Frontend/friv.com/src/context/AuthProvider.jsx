@@ -1,5 +1,6 @@
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { createContext, useContext, useEffect, useState } from "react";
+import Spinner from "../components/ui/Spinner";
 
 const AuthContext = createContext();
 export const useAuth = () => useContext(AuthContext);
@@ -25,7 +26,7 @@ export default function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider value={{ usuario, cargando }}>
-      {cargando ? <p>"cargando..."</p> : children}
+      {cargando ? <Spinner /> : children}
     </AuthContext.Provider>
   );
 }

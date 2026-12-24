@@ -1,4 +1,4 @@
-import GameGrid from "../ui/Grid";
+import GameGrid from "../ui/GameGrid";
 
 export default function Home() {
   return <GameGrid />;
