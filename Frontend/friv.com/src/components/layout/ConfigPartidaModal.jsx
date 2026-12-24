@@ -1,11 +1,15 @@
 import { useState } from "react";
 import Button from "../ui/Button";
 import ButtonGrid from "../ui/ButtonGrid";
+import { useLenguage } from "../../context/LenguageProvider";
 
 export default function ConfigPartidaModal(props) {
   const { nombre, id } = props;
   const [modoJuego, setModoJuego] = useState("online");
   const [tableroSize, setSize] = useState(4);
+
+  const { t } = useLenguage();
+  const texto = t.juegos;
 
   const handleModoJuego = (modo) => {
     setModoJuego(modo);
@@ -35,22 +39,24 @@ export default function ConfigPartidaModal(props) {
             </div>
             <div className="modal-body">
               <div className="config-modo-juego">
-                <p className="config-sub-header">Modo de Juego</p>
+                <p className="config-sub-header">{texto.titulos.modoJuego}</p>
                 <ButtonGrid>
                   <Button
-                    texto="Online"
+                    texto={texto.opciones.modos.enLinea}
                     className={`modal-purple ${modoJuego === "online" ? "active" : ""}`}
                     onClick={() => handleModoJuego("online")}
                   />
                   <Button
-                    texto="Contra Bot"
+                    texto={texto.opciones.modos.bot}
                     className={`modal-purple ${modoJuego === "bot" ? "active" : ""}`}
                     onClick={() => handleModoJuego("bot")}
                   />
                 </ButtonGrid>
               </div>
               <div className="board-size">
-                <p className="config-sub-header">Tamaño tablero</p>
+                <p className="config-sub-header">
+                  {texto.titulos.tamanoTablero}
+                </p>
                 <ButtonGrid>
                   <Button
                     texto="4x4"
@@ -77,9 +83,12 @@ export default function ConfigPartidaModal(props) {
             </div>
             <div className="modal-footer">
               <ButtonGrid className="grid-space-between">
-                <Button texto="Play" className=" btn btn-primary btn-accept" />
                 <Button
-                  texto="Cancelar"
+                  texto={texto.jugar}
+                  className=" btn btn-primary btn-accept"
+                />
+                <Button
+                  texto={texto.cancelar}
                   className="btn-cancel"
                   data-bs-dismiss="modal"
                 />

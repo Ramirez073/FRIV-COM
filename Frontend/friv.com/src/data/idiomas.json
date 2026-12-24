@@ -41,6 +41,24 @@
       "avisoPassword": "Contraseña actualizada.",
       "errorCoinciden": "Las contraseñas nuevas no coinciden.",
       "errorGenerico": "No se pudo guardar. Intenta de nuevo."
+    },
+    "juegos": {
+      "juego": {
+        "damas": "Damas",
+        "memoria": "Memoria"
+      },
+      "jugar": "Jugar",
+      "titulos": {
+        "modoJuego": "Modo de juego",
+        "tamanoTablero": "Tamaño tablero"
+      },
+      "opciones": {
+        "modos": {
+          "enLinea": "Online",
+          "bot": "Contra Bot"
+        }
+      },
+      "cancelar": "Cancelar"
     }
   },
   "en": {
@@ -85,6 +103,24 @@
       "avisoPassword": "Password updated.",
       "errorCoinciden": "New passwords do not match.",
       "errorGenerico": "Could not save. Try again."
+    },
+    "juegos": {
+      "juego": {
+        "damas": "Checkers",
+        "memoria": "Memory"
+      },
+      "jugar": "Play",
+      "titulos": {
+        "modoJuego": "Game Mode",
+        "tamanoTablero": "Board Size"
+      },
+      "opciones": {
+        "modos": {
+          "enLinea": "Online",
+          "bot": "Against CPU"
+        }
+      },
+      "cancelar": "Cancell"
     }
   }
 }
