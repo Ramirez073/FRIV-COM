@@ -3,7 +3,7 @@ import GameCard from "./Card";
 
 export default function GameGrid() {
   return (
-    <div class="row g-2 text-center">
+    <div className="row g-2">
       {juegos.map(({ id, ...juego }) => (
         <div
           key={id}

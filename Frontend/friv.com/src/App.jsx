@@ -7,8 +7,7 @@ import Login from "./components/layout/login";
 import Registro from "./components/layout/registro";
 import MainLayout from "./components/layout/MainLayout";
 import Home from "./components/layout/Home";
-import Card from "./components/ui/Card";
-import imagen from "./assets/memoria.png";
+import ConfigPartidaModal from "./components/layout/ConfigPartidaModal";
 
 function App() {
   return (
@@ -16,7 +15,7 @@ function App() {
       {/*Rutas que si tienen el navbar visible*/}
       <Route element={<MainLayout />}>
         <Route index element={<Home />} />
-        <Route path="friends" />
+        <Route path="friends" element={<ConfigPartidaModal />} />
       </Route>
       {/*Rutas que no tienen el navbar visible*/}
       <Route path="login" element={<Login />} />

@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap");
 .navbar.navbar-expand-lg.bg-primary {
   height: 5rem;
 }
@@ -139,8 +140,6 @@
   margin-top: 3rem;
 }
 
-@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap");
-
 .card.game-card {
   --tinta: #241b4b;
   --violeta: #5b2fd6;
@@ -244,4 +243,101 @@
   font-size: 1.2rem;
   font-weight: bold;
   border-radius: 20px;
+}
+
+.config-partida {
+  --tinta: #241b4b;
+  --violeta: #5b2fd6;
+  --separacion: 1rem; /* espacio entre botones */
+  font-family: "Fredoka", system-ui, sans-serif;
+}
+
+.config-partida .modal-content {
+  color: var(--tinta);
+  background: #fff;
+  border: 3px solid var(--tinta);
+  border-radius: 24px;
+  box-shadow: 0 8px 0 var(--tinta);
+  overflow: hidden;
+}
+
+.config-partida .modal-header {
+  background: #ffd23f;
+  border-bottom: 3px solid var(--tinta);
+}
+
+.config-partida .modal-title {
+  font-weight: 700;
+}
+
+.config-partida .modal-footer {
+  border-top: 2px dashed #d9d4ee;
+}
+
+.config-partida .config-sub-header {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.config-partida .board-size {
+  margin-top: 1rem;
+}
+
+.config-partida .btn {
+  min-height: 2.75rem;
+  margin: 0 var(--separacion) 0.5rem 0 !important;
+  padding-inline: 0.75rem;
+  border: 2px solid var(--tinta);
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.config-partida .btn.modal-purple,
+.config-partida .btn.btn-cancel {
+  background: #fff;
+  color: var(--tinta);
+}
+
+.config-partida .btn.modal-purple:hover,
+.config-partida .btn.btn-cancel:hover {
+  background: #eeeafd;
+}
+
+.config-partida .btn.modal-purple.active {
+  background: var(--violeta);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--tinta);
+}
+
+.config-partida .btn.btn-accept,
+.config-partida .btn.btn-cancel {
+  border-radius: 20px;
+  width: 10rem;
+}
+
+.config-partida .btn:active {
+  transform: translateY(2px);
+}
+
+.config-partida .btn:focus-visible,
+.config-partida .btn-close:focus-visible {
+  outline: 3px solid var(--violeta);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767.98px) {
+  .config-partida :has(> .btn) {
+    display: flex !important;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.5rem !important;
+    width: 100%;
+  }
+
+  .config-partida :has(> .btn) > .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0 !important;
+    padding-inline: 0.25rem;
+  }
 }
