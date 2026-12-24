@@ -10,7 +10,7 @@ import {
 } from "firebase/auth";
 import { useNavigate } from "react-router";
 import { useAuth } from "../../context/AuthProvider";
-import idiomas from "../../idiomas.json";
+import idiomas from "../../data/idiomas.json";
 
 const ERRORES = {
   "auth/invalid-credential": "La contraseña actual no es correcta.",

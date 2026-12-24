@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import idiomas from "../idiomas.json";
+import idiomas from "../data/idiomas.json";
 const LenguageContext = createContext();
 
 export default function LenaguageProvider({ children }) {
