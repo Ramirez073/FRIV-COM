@@ -341,3 +341,56 @@
     padding-inline: 0.25rem;
   }
 }
+
+.tablero {
+  background-color: red;
+  display: flex;
+  justify-content: center;
+}
+
+.game {
+  width: 100%;
+  max-width: 600px;
+  place-items: center;
+}
+
+/*Pagina de partida*/
+.partida {
+  box-sizing: border-box;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: radial-gradient(circle at center, #443394, #171130);
+}
+
+.partida-barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(100%, 100dvh - 8rem, 600px);
+  color: #fff;
+}
+
+.partida-barra h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.partida-salir {
+  padding: 0.5rem 1.25rem;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.partida .tablero-damas {
+  width: min(100%, 100dvh - 8rem, 600px);
+  margin: 0;
+}

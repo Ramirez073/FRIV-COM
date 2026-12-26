@@ -7,7 +7,8 @@ import Login from "./components/layout/login";
 import Registro from "./components/layout/registro";
 import MainLayout from "./components/layout/MainLayout";
 import Home from "./components/layout/Home";
-import ConfigPartidaModal from "./components/layout/ConfigPartidaModal";
+import Partida from "./components/layout/SesionJuego.jsx";
+import TableroDamas from "./components/ui/TableroDamas.jsx";
 
 function App() {
   return (
@@ -15,11 +16,11 @@ function App() {
       {/*Rutas que si tienen el navbar visible*/}
       <Route element={<MainLayout />}>
         <Route index element={<Home />} />
-        <Route path="friends" element={<ConfigPartidaModal />} />
       </Route>
       {/*Rutas que no tienen el navbar visible*/}
       <Route path="login" element={<Login />} />
       <Route path="registro" element={<Registro />} />
+      <Route path="juego" element={<Partida />} />
     </Routes>
   );
 }

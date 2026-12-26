@@ -35,7 +35,7 @@ export default function NavBar() {
               </a>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#">
+              <a className="nav-link" href="/partida">
                 {texto.partidas}
               </a>
             </li>

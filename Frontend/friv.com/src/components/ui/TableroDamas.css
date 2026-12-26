@@ -1,0 +1,26 @@
+.tablero-damas {
+  width: 100%;
+  max-width: min(1000px, 80dvh);
+  margin: 1rem auto;
+  border-color: #4e2f16;
+  border-radius: 16px;
+  box-shadow: 0 8px 0 #4e2f16;
+  overflow: hidden;
+}
+
+.filaDamas {
+  display: flex;
+}
+
+.filaDamas .el {
+  flex: 1;
+  aspect-ratio: 1;
+}
+
+.filaDamas .fill {
+  background: #8b5a2b;
+}
+
+.filaDamas .blank {
+  background: #f0d9b5;
+}

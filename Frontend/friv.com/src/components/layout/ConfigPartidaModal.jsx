@@ -2,8 +2,10 @@ import { useState } from "react";
 import Button from "../ui/Button";
 import ButtonGrid from "../ui/ButtonGrid";
 import { useLenguage } from "../../context/LenguageProvider";
+import { useNavigate } from "react-router";
 
 export default function ConfigPartidaModal(props) {
+  const navigate = useNavigate();
   const { nombre, id } = props;
   const [modoJuego, setModoJuego] = useState("online");
   const [tableroSize, setSize] = useState(4);
@@ -13,6 +15,17 @@ export default function ConfigPartidaModal(props) {
 
   const handleModoJuego = (modo) => {
     setModoJuego(modo);
+  };
+
+  const jugar = () => {
+    const config = {
+      juego: nombre,
+      modo: modoJuego,
+      size: parseInt(tableroSize),
+    };
+
+    console.log("Config de la partida: ", config);
+    navigate("/juego", { state: config });
   };
 
   return (
@@ -86,6 +99,8 @@ export default function ConfigPartidaModal(props) {
                 <Button
                   texto={texto.jugar}
                   className=" btn btn-primary btn-accept"
+                  data-bs-dismiss="modal"
+                  onClick={jugar}
                 />
                 <Button
                   texto={texto.cancelar}
